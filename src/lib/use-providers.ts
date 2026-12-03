@@ -146,6 +146,22 @@ export function validateName(name: string, providers: ProviderSummary[], exclude
   return "valid";
 }
 
+/**
+ * Formats a provider `<option>` label for selects, omitting the `(${preset})` suffix
+ * when the provider name already matches its preset label (case-insensitive).
+ */
+export function formatProviderOptionLabel(
+  p: Pick<ProviderSummary, "name" | "preset" | "presetLabel" | "model" | "isDefault">,
+): string {
+  const name = p.name.trim();
+  const preset = (p.presetLabel || p.preset || "").trim();
+  const showPreset = Boolean(preset) && preset.toLowerCase() !== name.toLowerCase();
+  const presetPart = showPreset ? ` (${preset})` : "";
+  const modelPart = p.model ? ` — ${p.model}` : "";
+  const defaultPart = p.isDefault ? " [Default]" : "";
+  return `${name}${presetPart}${modelPart}${defaultPart}`;
+}
+
 export function useProviders() {
   const [providers, setProviders] = useState<ProviderSummary[]>([]);
   const [presets, setPresets] = useState<ProviderPresetInfo[]>([]);

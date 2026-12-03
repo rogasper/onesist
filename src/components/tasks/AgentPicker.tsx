@@ -63,8 +63,8 @@ export function AgentPicker({
           value={value}
           onChange={onChange}
           options={[{ value: "", label: emptyLabel }, ...providers.map((p) => ({ value: p.id, label: `${p.name}${p.cliAgent ? ` (${p.cliAgent})` : ""}` }))]}
-          className="w-full"
-          containerClassName="w-full"
+          className="w-full min-w-0 truncate"
+          containerClassName="w-full min-w-0"
         />
       )}
       {missing.length > 0 && (

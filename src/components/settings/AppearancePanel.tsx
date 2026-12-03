@@ -27,7 +27,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   return (
     <div className="flex items-start gap-4">
       <label className="text-xs text-kumo-subtle w-20 shrink-0 pt-1.5">{label}</label>
-      <div className="flex-1">{children}</div>
+      <div className="flex-1 min-w-0">{children}</div>
     </div>
   );
 }
