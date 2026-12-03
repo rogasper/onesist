@@ -662,7 +662,7 @@ function FieldRow({ label, children }: { label: string; children: React.ReactNod
   return (
     <div className="grid grid-cols-[10rem_1fr] items-start gap-4">
       <label className="text-xs text-kumo-subtle pt-2">{label}</label>
-      <div className="flex-1">{children}</div>
+      <div className="flex-1 min-w-0">{children}</div>
     </div>
   );
 }
